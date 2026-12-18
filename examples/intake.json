@@ -1,0 +1,26 @@
+{
+  "name": "Fictional intake demo",
+  "nodes": [
+    {
+      "name": "Customer form",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": { "path": "private-demo" }
+    },
+    { "name": "Review", "type": "n8n-nodes-base.if" },
+    {
+      "name": "Save",
+      "type": "n8n-nodes-base.googleSheets",
+      "credentials": { "googleSheetsOAuth2Api": { "name": "fictional only", "id": "demo-id" } }
+    },
+    { "name": "Send", "type": "n8n-nodes-base.slack" }
+  ],
+  "connections": {
+    "Customer form": { "main": [[{ "node": "Review", "type": "main", "index": 0 }]] },
+    "Review": {
+      "main": [
+        [{ "node": "Save", "type": "main", "index": 0 }],
+        [{ "node": "Send", "type": "main", "index": 0 }]
+      ]
+    }
+  }
+}

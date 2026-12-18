@@ -1,6 +1,6 @@
 # Branchprint
 
-[**Open the live demo**](https://branchprint-nadir.nadyi-s-0679.chatgpt.site) · [Mobile view](docs/mobile.png) · [Example workflow](examples/intake.json) · [MIT license](LICENSE)
+[**Open the live demo**](https://nadir00987.github.io/branchprint/) · [Mobile view](docs/mobile.png) · [Example workflow](examples/intake.json) · [MIT license](LICENSE)
 
 Turn an n8n export into an SVG, PNG or Mermaid diagram. Trace any step and see which parts of the workflow it touches. Share the diagram while keeping node names, request headers and pinned data out of the export.
 

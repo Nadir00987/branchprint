@@ -8,7 +8,7 @@
 - Read from stdin and request a structural summary with `--stats`.
 - Validate renderer inputs and cover cycles, parallel edges and anonymous output.
 
-[Open the working demo](https://branchprint-nadir.nadyi-s-0679.chatgpt.site)
+[Open the working demo](https://nadir00987.github.io/branchprint/)
 
 ## 0.1.0 · Initial prototype
 
