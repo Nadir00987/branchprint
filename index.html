@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Trace the steps in an n8n workflow, then share a diagram without its settings."
+    />
+    <title>Branchprint · n8n workflow diagrams</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo">
+          <svg
+            viewBox="0 0 24 24"
+            width="38"
+            height="38"
+            stroke-width="2"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M6 12h4q2 0 2-3t3-4h3M10 12q2 0 2 3t3 4h3" />
+            <circle cx="4" cy="12" r="2" />
+            <circle cx="20" cy="5" r="2" />
+            <circle cx="20" cy="19" r="2" /></svg
+          >Branchprint
+        </div>
+        <div class="row muted">
+          <svg
+            aria-hidden="true"
+            width="17"
+            height="17"
+            viewBox="0 0 20 20"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.6"
+          >
+            <rect x="4" y="9" width="12" height="9" rx="2" />
+            <path d="M6 9V6a4 4 0 0 1 8 0v3" />
+          </svg>
+          Local processing
+        </div>
+      </header>
+      <div role="status" id="notice" hidden></div>
+      <section class="bar intro">
+        <div>
+          <h1>Workflow map</h1>
+          <p>Explore an n8n export and share its structure without the settings.</p>
+        </div>
+        <div class="tools">
+          <button id="paste">Paste JSON</button
+          ><button class="primary" id="open">Open workflow</button
+          ><input id="file" type="file" accept=".json" hidden />
+        </div>
+      </section>
+      <section class="panel">
+        <div class="bar pad">
+          <div class="tools">
+            <select aria-label="Choose workflow" id="demo">
+              <option>Demo · Order routing</option>
+              <option>Demo · Retry loop</option>
+              <option disabled hidden>Local workflow</option>
+            </select>
+            <label class="row"><input type="checkbox" id="anon" />Hide types</label>
+          </div>
+          <div class="tools">
+            <select id="layout" aria-label="Orientation">
+              <option>Auto layout</option>
+              <option>Horizontal</option>
+              <option>Vertical</option></select
+            ><button id="zoom">Actual size</button>
+          </div>
+        </div>
+        <div
+          id="map"
+          class="fit"
+          aria-label="Select a node to trace its connections"
+          tabindex="0"
+        ></div>
+        <div class="bar pad">
+          <div class="row">
+            <label for="focus">Trace</label
+            ><select id="focus"></select
+            ><span id="path" class="muted" aria-live="polite"></span>
+          </div>
+          <div class="tools">
+            <button id="mmd">Mermaid</button><button id="save">Save SVG</button
+            ><button id="png" class="primary">Save PNG</button>
+          </div>
+        </div>
+      </section>
+      <div class="lower">
+        <section class="panel pad stack">
+          <div class="bar">
+            <h2>Structure</h2>
+            <span id="kind" class="badge"></span>
+          </div>
+          <div id="stats"></div>
+          <p id="hint" class="muted"></p>
+        </section>
+        <section class="panel pad stack">
+          <div class="bar">
+            <h2>Mermaid source</h2>
+            <button id="copy">Copy code</button>
+          </div>
+          <pre tabindex="0" id="code"></pre>
+        </section>
+      </div>
+      <details>
+        <summary>What appears in a shared diagram?</summary>
+        <p>
+          Exports show all connections, numbered steps and optional labels from a fixed list.
+          Tracing only highlights steps in the preview. Names, URLs, credentials and settings stay
+          out. Review the shape before sharing, since it can still reveal business logic.
+        </p>
+      </details>
+      <dialog id="dialog" aria-labelledby="dialogTitle">
+        <div class="stack">
+          <h2 id="dialogTitle">Paste an n8n export</h2>
+          <label for="data">Workflow JSON · up to 5 MiB</label
+          ><textarea
+            class="mono"
+            id="data"
+            rows="11"
+            spellcheck="false"
+            placeholder="Paste the nodes and connections object here"
+          ></textarea>
+          <div hidden class="alert" role="alert" id="error"></div>
+          <div class="row">
+            <button id="run" class="primary">Build map</button><button id="cancel">Cancel</button>
+          </div>
+        </div>
+      </dialog>
+
+      <footer>
+        <span>Branchprint 0.2.0 · MIT · Nadir Nawaz</span
+        ><span>Files are processed in this browser.</span>
+      </footer>
+    </main>
+    <script src="core.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

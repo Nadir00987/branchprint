@@ -1,0 +1,25 @@
+{
+  "name": "branchprint",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Trace the steps in an n8n workflow, then share a diagram without its settings.",
+  "author": "Nadir Nawaz",
+  "license": "MIT",
+  "keywords": [
+    "n8n",
+    "workflow",
+    "automation",
+    "mermaid",
+    "svg",
+    "privacy"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "node scripts/browser.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "core.js",
+  "homepage": "https://branchprint-nadir.nadyi-s-0679.chatgpt.site"
+}
